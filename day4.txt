@@ -1,0 +1,36 @@
+create database day4;
+use day4;
+
+create table orders(id int primary key auto_increment,product_name varchar(20),order_price int);
+insert into orders(product_name,order_price)values ('laptop',50000);
+insert into orders(product_name,order_price)values ('mobile',20000);
+insert into orders(product_name,order_price)values ('tab',10000);
+select * from orders;
+
+select count(*) as total_order from orders;
+select sum(order_price) as total_price from orders;
+select avg(order_price) as avg_price from orders;
+select product_name,sum(order_price) as total_sales from orders group by product_name;
+select max(order_price) as max_price,min(order_price) as min_price from orders;
+select product_name,sum(order_price) as totals_sales from orders group by product_name order by total_sales desc;
+
+
+drop table employees;
+create table employees(id int primary key auto_increment,name varchar(20) not null,salary int default 3000);
+select * from employees;
+show create table employees;
+insert into employees  (name,salary,email) values ('raju',40000,'wel@gmail.com'),('vijay',default,'don@gmail.com'),('Jeni',35000,'king@gmail.com'),('anushka',80000,'kji@gmail.com'),('virat',50000,'vj@gmail.com');
+alter table employees add email varchar(20);
+alter table employees add constraint `unique_email` unique(email); 
+insert into  employees (name,salary,email) values('kugum',33000,'wel@gmail.com ');
+
+drop table products;
+create table products(id int primary key auto_increment,name varchar(20),price int);
+alter table products add stock int ;
+alter table products rename  column price to unit_price;
+
+insert into products (name,unit_price,stock) values('Mobile',20000,12),('Tab',30000,15),('Charger',1000,20),('Case',500,25),('power_bank',3000,30);
+select * from products;
+update products set stock = 50 where name ='mobile';
+set sql_safe_updates=0;
+delete from products where id=2;
